@@ -11,7 +11,7 @@
     "dist": "npx electron-builder"
   },
   "devDependencies": {
-    "electron": "^33.2.0"
+    "electron": "^45.8.2"
   },
   "build": {
     "appId": "com.deepirex.nebula",

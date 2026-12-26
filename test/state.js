@@ -10,7 +10,11 @@ const fs = require('fs');
 const path = require('path');
 
 const work = process.argv[2] || '/tmp/nebula-state-test';
-app.setPath('userData', path.join(work, 'userdata'));
+// Keep the profile outside the work folder: Electron writes to it while the test
+// wipes that folder, which fails with ENOTEMPTY on newer versions.
+const userData = work + '-userdata';
+fs.rmSync(userData, { recursive: true, force: true });
+app.setPath('userData', userData);
 const t = require('../main.js').__test;
 
 let failures = 0;
